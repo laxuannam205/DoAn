@@ -1,0 +1,58 @@
+{
+ "description": "List of the files of 5 classes (backdoor, downloader, dropper, virus, worm) that PASSED step ② in the BODMAS 8-class run with the PE filter and the per-file de-duplication rule C′ (deepgray.dedup method='per_file', 2026-12-02): a file is kept unless it is a near-duplicate (J ≥ 0.7) of an already kept file of its class (earliest first), and every kept file that is a near-duplicate of a file of another class is removed too. The bodmas5 dataset takes exactly these files at ①, does not de-duplicate again at ② (keeps all); the random-split builds split them at random with seed 42.",
+ "run_8_classes": {
+  "folder": "F:\\DeepGray_Colab_v6_gon\\ket_qua_bodmas_C_prime",
+  "date": "2026-12-02",
+  "code": "F:/DeepGray_Colab_v6_compact_perfile (data.keep_pe_files + dedup method per_file)",
+  "input_files_after_drop_list": 17890,
+  "non_pe_removed": 120,
+  "files_into_step2": 17770,
+  "kept_8_classes": 7421,
+  "kept_8_classes_per_class": {
+   "trojan": 2339,
+   "worm": 2143,
+   "backdoor": 1413,
+   "benign": 942,
+   "downloader": 312,
+   "virus": 145,
+   "ransomware": 79,
+   "dropper": 48
+  },
+  "removed_per_reason": {
+   "near_duplicate": 10133,
+   "label_conflict": 216
+  },
+  "dedup_results_sha256": "56f28f794d2a65c0e9be45997d8885e68edd9c01a70dff631101b4a03de5d4e3",
+  "jaccard_edges_sha256": "90557410f33990b248ecc97c1a045b8ec7712a7a6e7355e32de55c9bc35822fd"
+ },
+ "checks": {
+  "pairs_J_ge_0.7_both_kept_8_classes": 0,
+  "kept_files_with_cross_class_near_duplicate_anywhere": 0,
+  "pairs_J_ge_0.7_both_kept_5_classes": 0
+ },
+ "n_files": 4061,
+ "per_class": {
+  "backdoor": 1413,
+  "downloader": 312,
+  "dropper": 48,
+  "virus": 145,
+  "worm": 2143
+ },
+ "previous_list_2026_11_16": {
+  "n_files": 5645,
+  "per_class": {
+   "backdoor": 1684,
+   "downloader": 309,
+   "dropper": 232,
+   "virus": 178,
+   "worm": 3242
+  },
+  "policy": "union_find, mixed_label = keep (near-duplicates inside mixed-label groups were kept)"
+ },
+ "jaccard_edges_bodmas5.csv": "pairs with a computed J in the 8-class run whose both files are in the list, only J ≥ 0.5 kept (5,448 pairs; J ≥ 0.7: 0)",
+ "sha256": {
+  "kept_files_bodmas5.csv": "89b14f27032d320340c3002795f45de7aa6022db5409374c2a1c62edb0c052a6",
+  "jaccard_edges_bodmas5.csv": "24a13766fdda823244116dd4f92559be31ea6cd056850ab43e22e90abf7088b6",
+  "file_list_bodmas5.csv": "89514c91b6e3dc51ab0c0baaf9f27fec04ea588738025125ac8126a3749a4059"
+ }
+}
